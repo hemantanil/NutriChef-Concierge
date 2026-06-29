@@ -1,0 +1,40 @@
+[0:00 — HOOK]
+Hello everyone. Today, I'm excited to show you NutriChef Concierge, an AI-powered culinary companion designed to take the stress out of meal planning and grocery shopping. It's built for anyone who wants to eat healthier and save time, but struggles with matching recipes to what is actually available in their kitchen.
+
+[0:20 — WHAT IT IS]
+NutriChef is an autonomous multi-agent concierge system that belongs to the Concierge Agents track. It doesn't just suggest meals; it reasons about your ingredients, checks your pantry, organizes a shopping list of only the missing items, and writes it directly to your workspace.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our project banner, NutriChef is designed to be autonomous, secure, and intelligent, merging culinary arts with stateful AI agent coordination.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through how this works under the hood. 
+First, when you submit a prompt, it enters the START node and is immediately scanned by our Security Checkpoint. 
+If the input contains any harmful injections or toxic items, it is routed to the safety handler and blocked. 
+If it is safe, it flows to our main Orchestrator agent. 
+The Orchestrator delegates the culinary task to the recipe_planner sub-agent, which calls our Model Context Protocol server tools to search recipes and calculate nutritional profiles. 
+Next, the Orchestrator invokes the grocery_organizer sub-agent, which calls MCP tools to query the kitchen pantry inventory, subtract what you already have, and draft a shopping list. 
+Before finalizing, the workflow pauses at the hitl_node to ask you, the human user, for approval. 
+If you request modifications, the workflow loops back to the Orchestrator; once you approve, the finalize_meal_plan node writes the grocery list to a text file.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's run a live demonstration. 
+(pause)
+I am going to input: "I want a high protein dinner. I have chicken breast and lettuce in my pantry. Please find a recipe and create a grocery list for any missing items."
+Notice how the agent runs the security checkpoint, delegates to the recipe planner, checks the pantry, and then displays the proposed plan. 
+Now, the playground prompts me with a human-in-the-loop dialog: "Here is your proposed NutriChef meal plan. Do you approve it, or would you like to request any modifications?"
+I will respond: "Please swap out chicken salad for a protein bowl instead."
+Look at how the workflow dynamically loops back, re-runs the orchestration with my feedback, and updates the meal plan to show the protein bowl.
+Finally, I will type: "Yes, I approve."
+The workflow completes, and the grocery list is compiled.
+
+[3:00 — SECURITY & MCP]
+(show grocery_list.txt in editor)
+What makes this system robust is its safety and local tools integration. The security checkpoint redacts personal emails and phone numbers, blocks prompt injections, and logs all events in structured JSON format. Our MCP server runs over stdio, exposing secure tools for pantry search and saving files locally.
+
+[3:30 — IMPACT / CLOSE]
+(pause)
+NutriChef Concierge empowers individuals to take control of their diet without the administrative overhead of manual shopping lists and pantry checks. It proves how secure, multi-agent coordination can solve real-world daily problems. Thank you.
